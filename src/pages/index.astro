@@ -25,6 +25,7 @@ const building = [
 		href: 'https://byollm.cloud/early-access',
 		cta: 'Early access',
 		destination: 'byollm.cloud',
+		pixel: 'ot.site.byollm',
 	},
 	{
 		n: '03',
@@ -89,6 +90,7 @@ const button =
 						data-track-destination="byollm.cloud"
 						data-track-location="cover-story"
 						id="byollm-hero-cta-cloud"
+						data-signals-pixel="ot.site.byollm"
 					>
 						Early access to the cloud
 					</a>
@@ -122,7 +124,7 @@ const button =
 			</div>
 			<ol class="m-0 grid list-none grid-cols-1 gap-8 p-0 md:grid-cols-3">
 				{
-					building.map(({ n, name, copy, href, cta, destination }) => (
+					building.map(({ n, name, copy, href, cta, destination, pixel }) => (
 						<li class="flex flex-col border-2 border-paper p-6" data-testid="building-card">
 							<span class="font-display text-[64px] font-black leading-none text-mustard" aria-hidden="true">
 								{n}
@@ -137,6 +139,7 @@ const button =
 								data-track-type="external-link"
 								data-track-destination={destination}
 								data-track-location="now-building"
+								data-signals-pixel={pixel}
 							>
 								{cta} →
 							</a>

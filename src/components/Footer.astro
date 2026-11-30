@@ -4,7 +4,7 @@
 const year = new Date().getFullYear();
 const links = [
 	{ href: 'https://byo-llm.com', label: 'byo-llm.com' },
-	{ href: 'https://byollm.cloud', label: 'byollm.cloud' },
+	{ href: 'https://byollm.cloud', label: 'byollm.cloud', pixel: 'ot.site.byollm' },
 	{ href: 'https://todd.oftomorrow.net', label: 'todd.oftomorrow.net' },
 	{ href: '/privacy-policy', label: 'Privacy' },
 ];
@@ -18,9 +18,9 @@ const links = [
 			<p class="m-0" data-testid="footer-copyright">© {year} Of Tomorrow, Inc.</p>
 			<ul class="label m-0 flex list-none flex-wrap gap-x-5 gap-y-1 p-0 text-[13px]" data-testid="footer-links">
 				{
-					links.map(({ href, label }) => (
+					links.map(({ href, label, pixel }) => (
 						<li>
-							<a href={href} class="text-body-muted hover:text-ink">
+							<a href={href} class="text-body-muted hover:text-ink" data-signals-pixel={pixel}>
 								{label}
 							</a>
 						</li>

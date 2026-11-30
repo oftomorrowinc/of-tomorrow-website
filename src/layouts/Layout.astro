@@ -50,5 +50,22 @@ const {
     s0.parentNode.insertBefore(s1,s0);
     })();
     </script>
+<script is:inline>
+/* Signals pixel: counts only. Sends from the production hosts below, for a visitor in a US time zone only. */
+(function (w, d) {
+  var E = "https://signals.oftomorrow.net/api/pixel", H = ["oftomorrow.net","www.oftomorrow.net"], Z = new RegExp("^(America\\/(New_York|Detroit|Kentucky\\/.+|Indiana\\/.+|Chicago|Menominee|North_Dakota\\/.+|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak)|Pacific\\/Honolulu|US\\/.+)$");
+  var z = ""; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var live = H.indexOf(String(w.location.hostname).toLowerCase()) >= 0, us = Z.test(z);
+  w.signalsPixel = function (name) {
+    if (!us) return;
+    if (!live) { w.console && console.log("[signals pixel] " + name + " (not sent: " + w.location.hostname + " is not a production host)"); return; }
+    try { w.fetch(E, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ name: String(name) }) }).catch(function () {}); } catch (e) {}
+  };
+  d.addEventListener("click", function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest("[data-signals-pixel]") : null;
+    if (el) w.signalsPixel(el.getAttribute("data-signals-pixel"));
+  }, true);
+})(window, document);
+</script>
   </body>
 </html>

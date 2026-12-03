@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
-import { STILLS, open } from './broadcast-pages';
+import { PIXEL_PLATFORM, PIXEL_SKIP, STILLS, open } from './broadcast-pages';
 
 // broadcast.oftomorrow.net (specs/broadcast_001.md §5 card 4): broadcast/dist,
 // built by broadcast/build.mjs and served over http as Vercel serves it. Its
@@ -9,6 +9,7 @@ import { STILLS, open } from './broadcast-pages';
 // tests/broadcast.spec.ts-snapshots/): the hosted pages are the local ones.
 
 test.describe('the published pages look exactly like card 2\'s', () => {
+	test.skip(process.platform !== PIXEL_PLATFORM, PIXEL_SKIP);
 	for (const [name, file, query] of STILLS) {
 		test(name, async ({ page, baseURL }) => {
 			const failed: string[] = [];

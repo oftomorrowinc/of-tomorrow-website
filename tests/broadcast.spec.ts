@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { readdirSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { cssVar } from './tokens';
-import { COMMON, LINES, LIST, STILLS, open, settle, url as pageUrl } from './broadcast-pages';
+import { COMMON, LINES, LIST, PIXEL_PLATFORM, PIXEL_SKIP, STILLS, open, settle, url as pageUrl } from './broadcast-pages';
 
 // The weekly's OBS pages (specs/broadcast_001.md §2–§3), opened as file:// the
 // way OBS opens them: each renders its URL params, and nothing on any of them
@@ -400,6 +400,7 @@ test.describe('the dock drives every page through storage', () => {
 // tests/broadcast.spec.ts-snapshots/). `npm run test:broadcast -- -u` remakes
 // them after a change meant to change the look.
 test.describe('screenshots at the end of each motion', () => {
+	test.skip(process.platform !== PIXEL_PLATFORM, PIXEL_SKIP);
 	const shot = (page: Page, name: string) => expect(page).toHaveScreenshot(`${name}.png`, { omitBackground: true, threshold: 0 });
 
 	test('split: before and after a reveal', async ({ context }) => {

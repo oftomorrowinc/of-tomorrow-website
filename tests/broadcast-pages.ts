@@ -40,3 +40,9 @@ export const STILLS = [
 	['full-list-tile-ink', 'full.html', `${COMMON}&${LIST}&mode=list&tile=1&theme=ink`],
 	['lower-ink', 'lower.html', `${COMMON}&title=Todd%20Sampson&sub=Founder&n=7&theme=ink`],
 ] as const;
+
+// Pixel baselines: ruling #10933 keeps the darwin ones only, so the
+// committed *-chromium-darwin.png are the only truth. Off a Mac, the specs
+// that compare against them skip rather than write Linux baselines.
+export const PIXEL_PLATFORM = 'darwin';
+export const PIXEL_SKIP = 'pixel baselines are darwin-only (#10933)';
